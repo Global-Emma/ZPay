@@ -2,6 +2,7 @@
 import { type ClassValue, clsx } from "clsx";
 import qs from "query-string";
 import { twMerge } from "tailwind-merge";
+import z from "zod";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -193,3 +194,42 @@ export const getTransactionStatus = (date: Date) => {
 
   return date > twoDaysAgo ? "Processing" : "Success";
 };
+
+export const authFormSchema = (type:string)=> z.object({
+  // Both 
+  email: z
+    .string()
+    .lowercase("email must be in lowercase")
+    .email("Please Enter a Valid Email Address.")
+    .min(5, "email must be at least 5 characters.")
+    .max(32, "email must be at most 32 characters."),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters.")
+    .max(64, "Password must be at most 64 characters."),
+  // sign-up only
+  firstName: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .min(3),
+  lastName: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .min(3),
+  address1: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .max(100),
+  city: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .max(100),
+  state: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .min(3),
+  postalCode: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .min(3).max(6),
+  dateOfBirth: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .min(3),
+  ssn: type === "sign-in" ? z.string().optional() : z
+    .string()
+    .min(3),
+})
