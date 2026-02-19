@@ -222,7 +222,7 @@ export const authFormSchema = (type:string)=> z.object({
     .max(100),
   state: type === "sign-in" ? z.string().optional() : z
     .string()
-    .min(3),
+    .min(2),
   postalCode: type === "sign-in" ? z.string().optional() : z
     .string()
     .min(3).max(6),

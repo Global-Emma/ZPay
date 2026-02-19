@@ -21,6 +21,7 @@ import { Loader } from 'lucide-react'
 import { CardFooter } from './ui/card'
 import { useRouter } from 'next/navigation'
 import { signIn, signUp } from '@/lib/actions/user.actions'
+import PlaidLink from './PlaidLink'
 
 const AuthForm = ({ type }: { type: string }) => {
   const router = useRouter()
@@ -39,6 +40,18 @@ const AuthForm = ({ type }: { type: string }) => {
   });
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
+    const userData = {
+      firstName: data.firstName!,
+      lastName: data.lastName!,
+      email: data.email,
+      address1: data.address1!,
+      city: data.city!,
+      state: data.state!,
+      postalCode: data.postalCode!,
+      dateOfBirth: data.dateOfBirth!,
+      password: data.password,
+      ssn: data.ssn!,
+    }
     setIsLoading(true)
     try {
       // Signup with Appwrite and Create Plaid Token
@@ -54,7 +67,7 @@ const AuthForm = ({ type }: { type: string }) => {
       }
 
       if (type === "sign-up") {
-        const newUser = await signUp(data)
+        const newUser = await signUp(userData)
         setUser(newUser)
       }
     } catch (error) {
@@ -95,7 +108,7 @@ const AuthForm = ({ type }: { type: string }) => {
       </header>
       {user ? (
         <div className="flex flex-col gap-4">
-          {/* Plaid Link */}
+          <PlaidLink user={user} variant={'primary'} />
         </div>
       ) : (
         <>
